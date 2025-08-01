@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Interaktif Peran Adminkes dalam Kerangka ILP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            scroll-behavior: smooth;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            white-space: nowrap;
+        }
+        .tab-button.active {
+            border-bottom-color: #3b82f6; /* blue-500 */
+            color: #1e3a8a; /* blue-900 */
+        }
+        .content-panel {
+            display: none;
+        }
+        .content-panel.active {
+            display: block;
+        }
+        details > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.kompetensi-detail > summary .icon {
+            transition: transform 0.3s ease;
+        }
+        details[open].kompetensi-detail > summary .icon {
+            transform: rotate(45deg);
+        }
+        .sub-kegiatan-list li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .sub-kegiatan-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e; /* green-500 */
+        }
+        .kompetensi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .kompetensi-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .bukti-implementasi {
+            background-color: #f1f5f9; /* slate-100 */
+            border-left: 4px solid #64748b; /* slate-500 */
+            padding: 0.75rem 1rem;
+            margin-top: 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-3">Dasbor Administrator Kesehatan</h1>
+            <p class="text-lg text-slate-600">Panduan Terintegrasi: Program ILP & Kompetensi Jabatan</p>
+        </header>
+
+        <div class="mb-8 border-b border-slate-300 overflow-x-auto">
+            <nav class="flex -mb-px" id="main-tabs">
+                <button class="tab-button active text-sm font-semibold p-4" data-tab="dasbor_awal">Dasbor Awal</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="kompetensi">Kompetensi & Implementasi</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="area_upaya">Upaya Kesehatan</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="area_lingkungan">Pencegahan & Lingkungan</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="area_gizi">Gizi Ibu & Anak</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="area_sdm">Manajemen & SDM</button>
+                <button class="tab-button text-sm font-semibold p-4" data-tab="area_obat">Farmasi & Lab</button>
+            </nav>
+        </div>
+
+        <div id="tab-content">
+            <!-- Dasbor Awal Panel -->
+            <div id="dasbor_awal" class="content-panel active fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Selamat Datang di Dasbor Administrator Kesehatan</h2>
+                <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-lg mb-4 text-slate-900">Tugas Pokok Administrator Kesehatan</h3>
+                        <blockquote class="border-l-4 border-blue-500 pl-4 italic text-slate-700">
+                            <p>"Tugas pokok Administrator Kesehatan adalah melaksanakan analisis kebijakan di bidang administrasi pelayanan, perijinan, akreditasi dan sertifikasi pelaksanaan pembangunan program-program kesehatan."</p>
+                            <footer class="text-right text-sm text-slate-500 mt-2">- Pasal 4</footer>
+                        </blockquote>
+                        <div class="mt-4 pt-4 border-t border-slate-200">
+                            <h4 class="font-semibold text-md text-slate-800 mb-2">Apa Artinya?</h4>
+                            <p class="text-slate-600 text-sm">Secara singkat, ini berarti seorang Adminkes berperan sebagai **analis kritis**. Tugasnya bukan hanya menjalankan program, tetapi juga **mengkaji sistem, aturan, dan prosedur** yang ada. Dengan menggunakan data, Adminkes mengevaluasi apakah sebuah kebijakan sudah efektif dan memberikan **rekomendasi perbaikan** agar program kesehatan berjalan lebih baik.</p>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-center">
+                        <h3 class="font-bold text-lg mb-4 text-slate-900">Navigasi Dasbor</h3>
+                        <p class="text-slate-600">Gunakan tab di atas untuk menjelajahi kerangka kerja Adminkes:</p>
+                        <ul class="list-disc list-inside text-slate-600 mt-2 space-y-1">
+                            <li><strong class="text-blue-700">Kompetensi & Implementasi:</strong> Rincian 9 tugas krusial dengan contoh nyata dan bukti dokumen.</li>
+                            <li><strong class="text-emerald-700">Tab Program (ILP):</strong> Detail program, kegiatan, dan sub-kegiatan di lapangan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kompetensi Adminkes Panel -->
+            <div id="kompetensi" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">9 Kompetensi Adminkes & Contoh Implementasi</h2>
+                <div class="space-y-6">
+                    
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">1. Persiapan Pelayanan Administrasi Kesehatan</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Pelaksana Teknis):</strong> Fokus pada penyusunan dokumen dasar dan kerangka acuan sesuai pedoman.</p>
+                            <p><strong class="text-emerald-600">Muda (Analis & Pengembang):</strong> Mengkaji dokumen dasar, menganalisis, dan merancang metode/SOP yang lebih efektif.</p>
+                            <p><strong class="text-orange-600">Madya (Konseptor & Strategis):</strong> Merancang sistem manajemen yang utuh dan mengarahkan strategi persiapan program secara luas.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Program Pencegahan Stunting</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kerangka Acuan Kerja (KAK) Kegiatan Edukasi PMBA di Posyandu.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>SOP Rujukan Balita Stunting dari Posyandu ke Puskesmas.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Naskah Kebijakan (Policy Brief) Strategi Konvergensi Penanggulangan Stunting.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Skrining Kesehatan UKS</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>KAK Penjaringan Kesehatan Anak Sekolah Kelas 1, 7, dan 10.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Metodologi dan Instrumen Skrining Anemia pada Remaja Putri di Sekolah.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Manajemen Program UKS Terintegrasi dengan Lintas Sektor.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Pelayanan Home Care Lansia</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>KAK Kunjungan Rumah oleh Tim Perawatan Lanjut Usia.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>SOP Penilaian Status Fungsional (ADL/AKS) dan Identifikasi Masalah Keselamatan Lingkungan.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Rujukan Terpadu untuk Lansia antara Puskesmas, RS, dan Dinas Sosial.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">2. Penyusunan Kebijakan Program Kesehatan</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Penyusun Draf Awal):</strong> Menyusun dokumen awal seperti pedoman, prosedur, dan deskripsi masalah sebagai bahan dasar.</p>
+                            <p><strong class="text-emerald-600">Muda (Analis Kebijakan):</strong> Mengkaji draf, merumuskan metode analisis, menguji rancangan, dan memberikan rekomendasi perbaikan.</p>
+                            <p><strong class="text-orange-600">Madya (Evaluator & Integrator):</strong> Mengevaluasi kebijakan secara menyeluruh, mengintegrasikan dengan program lintas sektor, dan menyusun rekomendasi strategis.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Peningkatan Cakupan Skrining Kanker Leher Rahim</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Analisis Situasi Rendahnya Cakupan Skrining IVA.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Rancangan Surat Edaran Kepala Dinas tentang Gerakan Skrining IVA Serentak.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Rekomendasi Kebijakan Kemitraan dengan Organisasi Wanita untuk Peningkatan Partisipasi Skrining IVA.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Pengendalian Faktor Risiko Penyakit Jantung</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Deskripsi Masalah Tingginya Kasus Hipertensi dari Data Skrining PTM.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Metode Analisis dan Uji Coba Penggunaan Tabel Prediksi Risiko PTM di Posbindu.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Naskah Kebijakan Integrasi Program CERDIK dengan Kebijakan Desa Siaga Aktif.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Pengelolaan Limbah B3 Fasyankes</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Pedoman Teknis Pemilahan Limbah Medis di Puskesmas.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Rancangan PKS dengan Pihak Ketiga untuk Pengangkutan Limbah B3.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Draf Peraturan Bupati tentang Pengelolaan Limbah B3 dari Fasilitas Pelayanan Kesehatan.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">3. Pengorganisasian Pelaksanaan Kebijakan</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Penyusun Alur Kerja):</strong> Menyusun dan menyajikan bagan alur serta tata hubungan kerja teknis di lapangan.</p>
+                            <p><strong class="text-emerald-600">Muda (Perumus Hubungan & Supervisor):</strong> Merumuskan rancangan hubungan kerja antar unit dan melakukan supervisi program.</p>
+                            <p><strong class="text-orange-600">Madya (Evaluator Struktur):</strong> Mengevaluasi efektivitas struktur organisasi secara keseluruhan dan mengusulkan pembaruan sistem.</p>
+                        </div>
+                         <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Respon Wabah Demam Berdarah Dengue (DBD)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Bagan Alur Pelaporan Kasus DBD dari Kader Jumantik ke Puskesmas.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Notulensi Rapat dan Matriks Peran Lintas Sektor dalam Penyelidikan Epidemiologi (PE).</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Evaluasi Efektivitas Struktur Tim Gerak Cepat (TGC) dan Rekomendasi Perbaikan SK.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Pelayanan ANC Terpadu</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Tata Hubungan Kerja Tim ANC (Bidan, Gizi, Laboratorium, Dokter).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Rancangan Alur Pelayanan ANC Terpadu untuk Supervisi dan Monitoring.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Evaluasi Struktur Organisasi Tim PONEK Puskesmas dan Usulan Pembaruan.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Manajemen Jejaring Puskesmas</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Jadwal dan Materi Pembinaan Teknis ke Poskesdes/Pustu.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>SOP Pembinaan Administrasi dan Teknis Jejaring Puskesmas (5 Langkah).</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Evaluasi Efektivitas Jejaring dalam Pencapaian Indikator dan Usulan Penguatan Kemitraan.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">4. Fasilitasi Pelaksanaan Program</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Dukungan Teknis):</strong> Memberikan dukungan teknis langsung di lapangan agar implementasi sesuai rencana.</p>
+                            <p><strong class="text-emerald-600">Muda (Pengembang Strategi Fasilitasi):</strong> Menyusun strategi fasilitasi dan intervensi untuk mengatasi hambatan dan mengoptimalkan program.</p>
+                            <p><strong class="text-orange-600">Madya (Koordinator Sistem):</strong> Menyusun kerangka koordinasi yang lebih luas (nasional/lintas program) untuk fasilitasi yang terintegrasi.</p>
+                        </div>
+                         <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Program Kesehatan Jiwa di Puskesmas</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Checklist Kesiapan dan Logistik untuk Kunjungan Rumah Pasien ODGJ.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Panduan Fasilitasi Pembentukan Kelompok Dukungan Sebaya (Self-Help Group).</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>PKS antara Dinas Kesehatan dan Dinas Sosial tentang Rujukan Pasien ODGJ Terlantar.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Pelayanan Kesehatan Peduli Remaja (PKPR)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Dukungan Teknis Penyiapan Materi dan Media KIE untuk Penyuluhan di Sekolah.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Strategi Intervensi Administratif untuk Peningkatan Kunjungan Remaja ke Pojok PKPR.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kerangka Koordinasi Lintas Program (Gizi, Promkes, P2P) dalam Pelayanan PKPR.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Program Gizi Balita</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Dukungan Teknis Pelaksanaan Penimbangan Massal dan Pengukuran Antropometri di Posyandu.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Strategi Fasilitasi melalui Demo Masak PMBA untuk Kader dan Ibu Balita.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kerangka Koordinasi dengan TP-PKK dan Pemerintah Desa untuk Optimalisasi Dana Desa bagi Program Gizi.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">5. Pemantauan dan Evaluasi Program</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Pengumpul Data):</strong> Mengumpulkan data lapangan secara rutin dan menyusun laporan pemantauan berkala.</p>
+                            <p><strong class="text-emerald-600">Muda (Analis & Pengembang Metode):</strong> Menyusun metode evaluasi untuk mengukur hasil dan dampak, serta menganalisis data.</p>
+                            <p><strong class="text-orange-600">Madya (Evaluator Sistem):</strong> Mengevaluasi sistem pemantauan-evaluasi secara keseluruhan dan menyusun strategi perbaikan berkelanjutan.</p>
+                        </div>
+                         <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Pemberian Tablet Tambah Darah (TTD) Remaja Putri</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Bulanan Cakupan Distribusi dan Kepatuhan Minum TTD di Sekolah.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Instrumen Survei Evaluasi Pengetahuan dan Sikap Remaja Putri Terhadap Anemia.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Desain Sistem Pemantauan Berbasis Digital (Dashboard) untuk Program Pencegahan Anemia.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Kinerja Mutu Puskesmas (INM)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Pengumpulan Data 6 Indikator Nasional Mutu (INM) Puskesmas per Bulan.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Metode Evaluasi dan Analisis Capaian INM untuk Identifikasi Masalah Mutu.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Strategi Pemantauan Berbasis Data dan Rencana Tindak Lanjut Peningkatan Mutu Tingkat Kabupaten.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Inspeksi Kesehatan Lingkungan (IKL)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Berkala Hasil IKL Tempat Pengelolaan Makanan (TPM) dan Sarana Air Bersih (SAB).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Metode Analisis Risiko Kesehatan Lingkungan dari Hasil IKL dan Pengambilan Sampel.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Pemantauan dan Evaluasi Kualitas Lingkungan Berbasis Peta Risiko Digital.</em></div></div></div></details>
+                        </div>
+                    </div>
+                    
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">6. Perizinan Institusi dan Pemberi Jasa</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Penilai Lapangan):</strong> Melaksanakan penilaian dan verifikasi kelengkapan syarat perizinan di tingkat teknis.</p>
+                            <p><strong class="text-emerald-600">Muda (Pengembang Sistem Perizinan):</strong> Menyusun dan menguji sistem perizinan agar lebih efektif, transparan, dan efisien.</p>
+                            <p><strong class="text-orange-600">Madya (Regulator & Evaluator):</strong> Mengevaluasi sistem perizinan secara keseluruhan dan mengembangkan regulasi/kebijakan terkait.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Izin Operasional Klinik Pratama</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Berita Acara Verifikasi Lapangan Kelengkapan Dokumen dan Sarpras Klinik.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Rancangan Alur dan SOP Pelayanan Perizinan Klinik Terintegrasi Satu Pintu.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kajian Akademik dan Draf Peraturan Bupati tentang Standar Minimal Pelayanan Klinik Pratama.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Izin Praktik Mandiri Bidan</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Checklist Penilaian Kelengkapan Berkas Permohonan Izin Praktik Bidan.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Uji Coba Sistem Perizinan Online (OSS) untuk Tenaga Kesehatan.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Evaluasi Regulasi Terkait dan Pengembangan Kebijakan Pembinaan Praktik Mandiri.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Izin Apotek</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Penilaian Kesesuaian Denah dan Sarana Prasarana Calon Apotek.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Antrian dan Pelacakan Berkas Perizinan Apotek secara Digital.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Evaluasi Peraturan Daerah tentang Sebaran dan Standar Apotek di Wilayah Perkotaan/Pedesaan.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">7. Akreditasi Program dan Institusi</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Asesor Internal/Pendamping):</strong> Melaksanakan penilaian internal berdasarkan instrumen dan menyusun laporan hasil.</p>
+                            <p><strong class="text-emerald-600">Muda (Pengembang Sistem Akreditasi):</strong> Menyusun dan menguji sistem, serta memberikan pertimbangan teknis atas hasil akreditasi.</p>
+                            <p><strong class="text-orange-600">Madya (Evaluator & Pembuat Kebijakan):</strong> Mengevaluasi sistem akreditasi nasional/regional dan menyusun kebijakan terkait.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Akreditasi Puskesmas</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Hasil Self-Assessment Akreditasi Puskesmas.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>RUK untuk Program Pendampingan Pasca-Akreditasi bagi Puskesmas.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Evaluasi Tahunan Capaian Status Akreditasi Puskesmas se-Kabupaten/Kota.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Akreditasi Laboratorium Kesehatan</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Penilaian Instrumen Akreditasi Labkesda (Dokumen dan Telusur).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Uji dan Pengembangan Manajemen Mutu Internal Laboratorium.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kebijakan Jejaring Rujukan Spesimen Antar Laboratorium Terakreditasi.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Akreditasi Klinik Utama</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Hasil Penilaian Kesesuaian Dokumen Tata Kelola Klinik.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Pertimbangan Hasil Akreditasi untuk Program Pembinaan Mutu Klinik Swasta.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Kebijakan Kemitraan antara BPJS Kesehatan dan Klinik Berdasarkan Status Akreditasi.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">8. Sertifikasi Tenaga dan Produk</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Penilai Teknis):</strong> Melaksanakan penilaian kelayakan di lapangan sesuai standar dan menyusun hasil.</p>
+                            <p><strong class="text-emerald-600">Muda (Pengembang Sistem Sertifikasi):</strong> Menyusun dan menguji sistem sertifikasi yang komprehensif dan memberikan pertimbangan profesional.</p>
+                            <p><strong class="text-orange-600">Madya (Standardisator):</strong> Mengevaluasi, mengembangkan, dan menetapkan standar sertifikasi nasional/regional.</p>
+                        </div>
+                         <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Sertifikasi Laik Higiene Sanitasi Jasa Boga</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Hasil Inspeksi Kesehatan Lingkungan (IKL) pada Dapur Katering.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Panduan Teknis dan Jadwal Pelatihan Higiene Sanitasi bagi Penjamah Makanan.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Draf SK Kepala Dinas tentang Standar dan Tata Cara Penerbitan Sertifikat Laik Higiene Sanitasi.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Sertifikasi Kader Posyandu Terlatih</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Hasil Penilaian Kompetensi Kader (Pre/Post-Test Pelatihan).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Pelatihan dan Uji Kompetensi Kader Berbasis Modul 5 Meja.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Standar Kompetensi Kader Posyandu dan Kebijakan Insentif bagi Kader Tersertifikasi.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Sertifikasi Pangan Industri Rumah Tangga (P-IRT)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Verifikasi Pemenuhan Cara Produksi Pangan Olahan yang Baik (CPPOB).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Sistem Sertifikasi P-IRT yang Terintegrasi dengan Penyuluhan Keamanan Pangan.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Evaluasi dan Pengembangan Standar Sertifikasi P-IRT Regional.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                    <div class="kompetensi-card">
+                        <h3 class="font-bold text-lg mb-3 text-slate-900">9. Penyusunan Laporan Administratif</h3>
+                        <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm">
+                            <p><strong class="text-blue-600">Pertama (Penyusun Laporan Teknis):</strong> Menyusun laporan pelaksanaan kegiatan yang detail dan akurat sebagai dokumentasi.</p>
+                            <p><strong class="text-emerald-600">Muda (Integrator & Analis Laporan):</strong> Mengkaji dan mengintegrasikan berbagai laporan untuk menghasilkan analisis dan rekomendasi kebijakan.</p>
+                            <p><strong class="text-orange-600">Madya (Penyusun Laporan Strategis):</strong> Menyusun laporan evaluatif dan strategis untuk pengambilan keputusan tingkat tinggi.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 1: Pelaporan Program Imunisasi Rutin</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Bulanan Program Imunisasi (LB3) Puskesmas.</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Analisis Data Cakupan dan Drop-Out Imunisasi per Desa, beserta Rekomendasi Intervensi.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Kinerja Program Imunisasi Tahunan Tingkat Kabupaten/Kota untuk Kepala Dinas.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 2: Pelaporan Program Penanggulangan TBC</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Triwulan Penemuan dan Pengobatan Kasus TBC (Form TB-07/08).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Analisis Kohort dan Angka Keberhasilan Pengobatan (Success Rate) TBC.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Strategis Evaluasi Program TBC dan Rekomendasi Alokasi Anggaran.</em></div></div></div></details>
+                            <details class="kompetensi-detail border-t pt-3"><summary class="text-sm font-semibold text-blue-700 flex items-center"><span class="icon transform transition-transform duration-300 mr-2 text-blue-500 font-bold">+</span>Contoh 3: Pelaporan Keuangan Puskesmas (BOK/JKN)</summary><div class="mt-4 space-y-4 text-sm pl-5"><div><strong class="text-blue-600">Pertama:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Pertanggungjawaban (SPJ) Keuangan Bantuan Operasional Kesehatan (BOK).</em></div></div><div><strong class="text-emerald-600">Muda:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Integrasi dan Analisis Laporan Realisasi Anggaran per Program.</em></div></div><div><strong class="text-orange-600">Madya:</strong><div class="bukti-implementasi"><strong>📄 Dokumen Bukti:</strong> <em>Laporan Evaluasi Efisiensi dan Efektivitas Penggunaan Anggaran JKN/BOK.</em></div></div></div></details>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Panel Program ILP Lainnya -->
+            <div id="area_upaya" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Area: Upaya Kesehatan (Ibu, Anak, Dewasa & Lansia)</h2>
+                <div class="space-y-4">
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Kesehatan Ibu Hamil, Bersalin, dan Nifas<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pelayanan Antenatal Terpadu (ANC Terpadu)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pemeriksaan 10T</li><li>Pemeriksaan USG Obstetri Dasar Terbatas</li><li>Skrining penyakit menular (HIV, Sifilis, Hepatitis B) dan TBC</li><li>Edukasi menggunakan Buku KIA</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pelayanan Pasca Persalinan (Nifas)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pemeriksaan kondisi umum ibu</li><li>Pemeriksaan payudara dan anjuran ASI eksklusif</li><li>Pemberian kapsul vitamin A</li><li>Pelayanan dan konseling kontrasepsi pasca persalinan</li><li>Deteksi tanda-tanda kekerasan</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Skrining Penyakit (Dewasa & Lansia)<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Skrining Faktor Risiko Stroke dan Penyakit Jantung</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Anamnesa faktor risiko dan pemeriksaan fisik</li><li>Pemeriksaan profil lipid</li><li>Pemeriksaan EKG</li><li>Penilaian prediksi risiko 10 tahunan (Tabel PTM)</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Skrining Kanker Payudara dan Leher Rahim</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Kanker Payudara (SADANIS & SADARI)</li><li>Kanker Leher Rahim (IVA atau tes HPV)</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Skrining Geriatri</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Skrining status fungsional (ADL/AKS)</li><li>Skrining lansia sederhana (SKILAS)</li><li>Skrining lanjutan (Mini-Cog, SPPB, dll)</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Kesehatan Reproduksi Usia Dewasa<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pelayanan Kesehatan bagi Calon Pengantin (Catin)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pemberian KIE kesehatan reproduksi</li><li>Pemeriksaan kesehatan umum dan skrining anemia</li><li>Skrining status imunisasi Tetanus</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Perawatan Lanjut Usia di Rumah (Home Care)<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pemberian asuhan keperawatan bagi lansia</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Penanganan keluhan/gejala penyakit</li><li>Pemeliharaan kemandirian fungsional</li><li>Bimbingan kepada keluarga/pendamping</li><li>Identifikasi masalah keselamatan lingkungan</li></ul></div></details></div></details>
+                </div>
+            </div>
+
+            <div id="area_lingkungan" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Area: Pencegahan, Penanggulangan & Kesehatan Lingkungan</h2>
+                <div class="space-y-4">
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pencegahan dan Kewaspadaan Dini<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pengawasan kualitas lingkungan</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Inspeksi kesehatan lingkungan (IKL) dan pengambilan sampel</li><li>Analisis risiko kesehatan lingkungan</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Respon dan Penanggulangan<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Respon Kejadian Luar Biasa (KLB)/Wabah</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pelaporan kasus ke SKDR</li><li>Verifikasi sinyal KLB dan penyelidikan epidemiologi</li><li>Penelusuran kontak erat</li><li>Pemberian imunisasi respon wabah (ORI)</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Kesehatan Anak Usia Sekolah dan Remaja<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pelayanan Kesehatan Peduli Remaja (PKPR) di dalam dan di luar gedung</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pelaksanaan skrining kesehatan</li><li>Pelaksanaan pengobatan dengan pendekatan MTPKR & HEEADSSS</li><li>Pemberian KIE (PKHS)</li><li>Pemberian konseling</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Skrining kesehatan melalui Usaha Kesehatan Sekolah (UKS)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Penjaringan Kesehatan (Kelas 1, 7, 10)</li><li>Pemeriksaan Berkala</li><li>Skrining Anemia</li><li>Pemeriksaan Gigi dan Mulut</li></ul></div></details></div></details>
+                </div>
+            </div>
+            
+            <div id="area_gizi" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Area: Perbaikan Gizi Ibu & Anak</h2>
+                <div class="space-y-4">
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Kesehatan Balita dan Anak Pra Sekolah<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pemantauan Pertumbuhan dan Perkembangan</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Penimbangan BB dan pengukuran PB/TB</li><li>Pengukuran LiLA dan lingkar kepala</li><li>Pelaksanaan skrining perkembangan (KPSP)</li><li>Pelaksanaan Pemeriksaan Kesehatan Anak Terintegrasi (PKAT)</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pencegahan dan tatalaksana balita dengan masalah gizi</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Edukasi Pemberian Makan Bayi dan Anak (PMBA)</li><li>Tatalaksana komprehensif oleh tim</li><li>Perujukan balita stunting/gizi buruk ke RS</li></ul></div></details></div></details>
+                </div>
+            </div>
+
+            <div id="area_sdm" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Area: Manajemen & Sumber Daya Kesehatan</h2>
+                <div class="space-y-4">
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Manajemen Puskesmas<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Perencanaan (P1)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Persiapan</li><li>Analisis Situasi</li><li>Perumusan Masalah</li><li>Penyusunan Perencanaan</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Penggerakan dan Pelaksanaan (P2)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pengarahan</li><li>Lokakarya Mini Bulanan</li><li>Lokakarya Mini Tribulanan</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pengawasan, Pengendalian, dan Penilaian Kinerja (P3)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pengawasan Internal</li><li>Pengawasan Eksternal</li><li>Pengendalian</li><li>Penilaian Kinerja</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Manajemen Mutu Pelayanan dan Keselamatan<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pengukuran Mutu</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pengukuran 6 Indikator Nasional Mutu (INM) Puskesmas</li><li>Pengukuran indikator mutu prioritas Puskesmas</li><li>Pengukuran indikator mutu prioritas di masing-masing unit layanan</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pencegahan dan Pengendalian Infeksi (PPI)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Penerapan Kewaspadaan Standar</li><li>Penerapan Kewaspadaan Berdasarkan Transmisi</li><li>Penerapan Bundles HAIs</li><li>Surveilans HAIs</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Penerapan 6 Sasaran Keselamatan Pasien (SKP)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Identifikasi pasien dengan benar</li><li>Peningkatan komunikasi yang efektif</li><li>Peningkatan keamanan obat-obatan yang harus diwaspadai</li><li>Kepastian lokasi, prosedur, dan pasien yang benar pada pembedahan</li><li>Pengurangan risiko infeksi akibat perawatan kesehatan</li><li>Pengurangan risiko cedera pasien akibat terjatuh</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pencatatan dan Pelaporan Insiden Keselamatan Pasien (IKP)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pencatatan dan Pelaporan IKP Internal</li><li>Pencatatan dan Pelaporan IKP Eksternal</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Keselamatan dan Kesehatan Kerja (K3)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Promosi keselamatan dan kesehatan kerja serta kesejahteraan (well being) pegawai</li><li>Pelindungan atas tindak kekerasan</li><li>Pemeriksaan kesehatan pekerja puskesmas secara berkala</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Manajemen Fasilitas dan Keselamatan (MFK)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Manajemen keselamatan dan keamanan fasilitas</li><li>Manajemen bahan berbahaya beracun (B3) dan limbah B3</li><li>Manajemen kedaruratan dan bencana</li><li>Manajemen pengamanan kebakaran</li><li>Manajemen alat kesehatan</li><li>Manajemen sistem utilitas</li><li>Pendidikan MFK</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Manajemen Jejaring Puskesmas<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Kerja sama dan pembinaan jejaring</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pembangunan komitmen dalam jejaring melalui MoU</li><li>Pengundangan dan kehadiran jejaring dalam lokakarya mini</li><li>Pelaksanaan pembinaan teknis dan administrasi melalui 5 langkah</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Sistem Informasi<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Penggunaan sistem informasi terstandar dan terintegrasi</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pelaksanaan pencatatan layanan dalam gedung (SIP)</li><li>Pelaksanaan pencatatan layanan luar gedung (ASIK/WhatsApp)</li><li>Pemastian integrasi dengan Platform Satu Sehat</li></ul></div></details></div></details>
+                </div>
+            </div>
+
+            <div id="area_obat" class="content-panel fade-in">
+                <h2 class="text-3xl font-bold mb-8 text-slate-900">Area: Farmasi, Laboratorium & Gawat Darurat</h2>
+                <div class="space-y-4">
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Kefarmasian<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pengelolaan sediaan farmasi dan BMHP</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Penyimpanan</li><li>Pendistribusian</li><li>Pengendalian</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pelayanan farmasi klinis</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pengkajian Resep</li><li>Pelayanan Informasi Obat (PIO)</li><li>Konseling</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Laboratorium<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pemeriksaan spesimen klinis (manusia)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pemeriksaan Point of Care Testing (PoCT) dan Rapid Tes</li><li>Pemeriksaan Mikroskopik</li><li>Pemeriksaan Hematologi</li><li>Pemeriksaan Kimia Klinik</li><li>Pemeriksaan Urinalisis</li></ul></div></details><details class="pl-4"><summary class="font-semibold">Kegiatan: Pemeriksaan sampel lingkungan, vektor, dan Binatang Pembawa Penyakit (BPP)</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pengujian kualitas air dan keamanan pangan</li><li>Identifikasi habitat dan jentik/nyamuk</li><li>Analisis kepadatan vektor</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Pelayanan Gawat Darurat<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Triase, survei primer, survei sekunder, tatalaksana definitif, dan rujukan</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Triase</li><li>Survei Primer</li><li>Survei Sekunder</li><li>Tatalaksana Definitif</li></ul></div></details></div></details>
+                    <details class="bg-white p-4 rounded-lg shadow-sm border border-slate-200"><summary class="font-semibold text-lg flex justify-between items-center">Program: Manajemen Pengelolaan Sediaan Farmasi dan BMHP<span class="icon text-blue-500">&#9654;</span></summary><div class="mt-4 border-t pt-4 text-slate-700 space-y-4"><details class="pl-4"><summary class="font-semibold">Kegiatan: Pemenuhan sumber daya kefarmasian, pengendalian mutu, dan penyusunan formularium</summary><div class="mt-2 pt-2 pl-6 border-l-2 border-slate-200"><p class="text-sm font-semibold text-slate-600 mb-2">Sub-kegiatan:</p><ul class="sub-kegiatan-list space-y-1 text-sm text-slate-700"><li>Pemastian ketersediaan anggaran, SDM, dan sarana</li><li>Pengendalian mutu pelayanan kefarmasian</li><li>Penyusunan Formularium Puskesmas</li></ul></div></details></div></details>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabsContainer = document.getElementById('main-tabs');
+            const contentPanels = document.getElementById('tab-content').children;
+
+            tabsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('tab-button')) {
+                    const allButtons = tabsContainer.querySelectorAll('.tab-button');
+                    allButtons.forEach(button => {
+                        button.classList.remove('active');
+                    });
+
+                    const clickedButton = e.target;
+                    clickedButton.classList.add('active');
+
+                    Array.from(contentPanels).forEach(panel => {
+                        panel.classList.remove('active');
+                    });
+
+                    const tabId = clickedButton.getAttribute('data-tab');
+                    const activePanel = document.getElementById(tabId);
+                    if (activePanel) {
+                        activePanel.classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
